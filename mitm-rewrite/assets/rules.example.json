@@ -1,0 +1,20 @@
+{
+  "rules": [
+    {
+      "name": "rewrite-login-host-and-header",
+      "enabled": true,
+      "match": {
+        "host_regex": "api\\.example\\.com",
+        "path_regex": "/v1/login",
+        "method": "POST"
+      },
+      "rewrite": {
+        "host": "staging-api.example.com",
+        "headers_set": {"x-env":"staging","x-debug":"1"},
+        "headers_del": ["x-signature"],
+        "query_set": {"trace":"on"},
+        "body_replace": [{"from":"\\\"prod\\\"","to":"\\\"staging\\\"","regex":true}]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  {"op":"enable"},
+  {"op":"injectHook","method":"newDocument","codeFile":"assets/hook.fetch.example.js"},
+  {"op":"setBreakpointByUrl","url":"https://example.com/app.js","lineNumber":120},
+  {"op":"waitPaused","timeoutMs":30000},
+  {"op":"getPausedSummary","frameLimit":6},
+  {"op":"getScopeVariables","frameIndex":0,"maxProperties":120},
+  {"op":"evaluateOnCallFrame","frameIndex":0,"expression":"typeof token !== 'undefined' ? token : null"},
+  {"op":"resume"},
+  {"op":"getHookData","hookId":"fetch-hook"}
+]
